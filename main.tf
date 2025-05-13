@@ -1,5 +1,20 @@
 provider "azurerm" {
   features {}
+  # Terraform automatically attempts to register the Azure Resource Providers it supports, to
+  # ensure it is able to provision resources.
+  # If you don't have permission to register Resource Providers you may wish to disable this
+  # functionality by adding the following to the Provider block:
+  # 
+  # provider "azurerm" {
+  #   resource_provider_registrations = "none"
+  # }
+  # 
+  # Please note that if you opt out of Resource Provider Registration and Terraform tries
+  # to provision a resource from a Resource Provider which is unregistered, then the errors
+  # may appear misleading - for example:
+  # 
+  # > API version 2019-XX-XX was not found for Microsoft.Foo
+  resource_provider_registrations = "none"
 }
 
 resource "azurerm_resource_group" "example" {
