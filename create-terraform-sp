@@ -1,0 +1,4 @@
+subscription_id=$(az account show --query id --output tsv)
+az ad sp create-for-rbac --name terraform-sp --role Contributor \
+  --scopes /subscriptions/$subscription_id \
+  --sdk-auth
