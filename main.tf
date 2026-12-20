@@ -28,4 +28,15 @@ resource "azurerm_storage_account" "example" {
   location                 = azurerm_resource_group.example.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
+
+  infrastructure_encryption_enabled = true
+
+  # Deny by default; only the IPs/CIDRs listed in allowed_ip_ranges (and trusted
+  # Azure services) can reach the data plane. Set your public IP, e.g. in .env:
+  #   TF_VAR_allowed_ip_ranges='["203.0.113.4"]'
+  network_rules {
+    default_action = "Deny"
+    bypass         = ["AzureServices"]
+    ip_rules       = var.allowed_ip_ranges
+  }
 }
